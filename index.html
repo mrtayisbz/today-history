@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today in History & Motivation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5; /* Light grey background */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1519681577-626a4574163d?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* Placeholder image from Unsplash */
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.7); /* Slightly darken the image for text readability */
+            z-index: -1;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white background for content */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: #2c3e50; /* Dark blue/grey for heading */
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #e74c3c; /* Red accent line */
+            border-radius: 2px;
+        }
+
+        .history-fact {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.8em;
+            line-height: 1.5;
+            color: #34495e; /* Slightly lighter dark blue/grey */
+            margin-bottom: 20px;
+        }
+
+        .quote-author {
+            font-size: 1em;
+            color: #7f8c8d; /* Muted grey for author */
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 30px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .history-fact {
+                font-size: 1.1em;
+            }
+            .quote {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+    <div class="container">
+        <h1>Today in History</h1>
+        <p class="history-fact">
+            On this day in 1969, Neil Armstrong became the first person to walk on the Moon, stating, "That's one small step for man, one giant leap for mankind."
+        </p>
+        <p class="quote">
+            "The best way to predict the future is to create it."
+        </p>
+        <p class="quote-author">— Peter Drucker</p>
+    </div>
+
+    <script>
+        // You could use JavaScript to dynamically fetch a history fact and a quote
+        // For example, using APIs like:
+        // History API: https://history.muffinlabs.com/
+        // Quotes API: https://type.fit/api/quotes (or similar)
+
+        // Example of how you might fetch content (requires running on a server or allowing CORS in browser)
+        /*
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('https://history.muffinlabs.com/date')
+                .then(response => response.json())
+                .then(data => {
+                    const events = data.data.Events;
+                    if (events && events.length > 0) {
+                        const randomEvent = events[Math.floor(Math.random() * events.length)];
+                        document.querySelector('.history-fact').textContent = `On this day in ${randomEvent.year}, ${randomEvent.text}`;
+                    }
+                })
+                .catch(error => console.error('Error fetching history:', error));
+
+            fetch('https://type.fit/api/quotes')
+                .then(response => response.json())
+                .then(data => {
+                    const randomQuote = data[Math.floor(Math.random() * data.length)];
+                    document.querySelector('.quote').textContent = `"${randomQuote.text}"`;
+                    document.querySelector('.quote-author').textContent = `— ${randomQuote.author || 'Unknown'}`;
+                })
+                .catch(error => console.error('Error fetching quote:', error));
+        });
+        */
+    </script>
+</body>
+</html>
